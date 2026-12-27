@@ -38,7 +38,7 @@ body[data-pal=lilac]{
   --soft:light-dark(#ECE9F3,#2A2733);--on:light-dark(#FFFFFF,#18151F)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
-  --ok:light-dark(#5E8F6E,#86B896);--warn:light-dark(#B8924A,#D9B46E);--over:light-dark(#B86A62,#DE8F86);--head:Outfit,Figtree,system-ui,sans-serif}
+  --ok:light-dark(#5F8CBB,#86B0DA);--warn:light-dark(#B8924A,#D9B46E);--over:light-dark(#B86A62,#DE8F86);--head:Outfit,Figtree,system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
 button,input,summary{touch-action:manipulation}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -73,6 +73,14 @@ h2{font-size:1.05rem}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
 .bar i.warn{background:var(--warn)}.bar i.over{background:var(--over)}
+.split{display:flex;gap:2px}.split i{border-radius:0}
+/* Every budget bar is blue, turns amber past 85% and red once over. A split keeps that colour and uses three shades: first person dark, second mid, shared light. */
+.split,.key{--sa:light-dark(#234B76,#5286BC);--sb:light-dark(#5488BF,#A6CCF2);--su:light-dark(#98BBDE,#41617F)}
+.split.warn,.key.warn{--sa:light-dark(#7A4D0A,#C08529);--sb:light-dark(#C4861F,#F3CD80);--su:light-dark(#E8BC66,#7D5F2B)}
+.split.over,.key.over{--sa:light-dark(#7D2822,#C25A51);--sb:light-dark(#BF5248,#F3AFA8);--su:light-dark(#E0948C,#85443E)}
+.s-a,.bar .s-a,.t3 .tr .s-a{background:var(--sa)}.s-b,.bar .s-b,.t3 .tr .s-b{background:var(--sb)}.s-us,.bar .s-us,.t3 .tr .s-us{background:var(--su)}
+.t3 .tr.split i{border-radius:0}.crow>.spl{grid-column:2/-1}.crow2 .key{margin-top:2px}
+.key{display:flex;flex-wrap:wrap;gap:2px 9px;font-size:.78rem;color:var(--muted);margin-bottom:2px}.key span{display:inline-flex;align-items:center;gap:4px}.key i{width:9px;height:9px;border-radius:50%}.key b{color:var(--ink);font-weight:600}
 .psub{font-size:.82rem;color:var(--muted)}
 .psub .o{color:var(--over);font-weight:600}
 .link{border:0;background:none;padding:12px 8px;margin:-12px -8px;color:var(--accent);font-weight:600;font-size:.82rem;text-decoration:underline;text-underline-offset:2px}
@@ -87,7 +95,7 @@ h2{font-size:1.05rem}
 .t3{display:grid;grid-template-columns:22px minmax(0,8.5rem) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.9rem}
 .t3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t3 .tr{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.t3 .tr i{display:block;height:100%;background:var(--c);border-radius:99px}
+.t3 .tr i{display:block;height:100%;background:var(--ok);border-radius:99px}.t3 .tr i.warn{background:var(--warn)}.t3 .tr i.over{background:var(--over)}
 .tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;min-height:44px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;padding:0}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
@@ -128,9 +136,13 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9r
 #addForm{gap:12px;min-height:100%;padding-bottom:0}
 #addForm .grid{gap:8px}
 @media(min-width:390px){#addForm .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-#addForm .tile{padding:8px 2px 7px;gap:5px;font-size:.74rem}
+#addForm .tile{padding:6px 1px 5px;gap:3px;font-size:.68rem;line-height:1.12;letter-spacing:-.01em;border-radius:14px}
+#addForm .tile .ic{width:36px;height:36px;border-radius:12px}#addForm .tile .ic svg{width:22px;height:22px}
+#addForm .grid{gap:6px}#payBox{gap:7px}#payBox .av{width:24px;height:24px;font-size:.85rem}
 #addForm .whose button{flex-direction:row;justify-content:center;padding:6px;min-height:52px}
 #addForm .lbl{margin-bottom:-4px}
+#addForm.listing>:not(.row:first-child):not(#recBox):not(.savebar){display:none}
+#modeSeg button{padding:0 16px}select.in{appearance:none;-webkit-appearance:none}
 .savebar{position:sticky;bottom:0;margin-top:auto;background:var(--bg);padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:2}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left;line-height:42px}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
@@ -168,6 +180,7 @@ body.focusing::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-a
 .back{font-size:1.3rem;flex:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.wrap-chips{flex-wrap:wrap;overflow:visible}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;min-height:44px;padding:0 13px 0 9px;font-weight:600;font-size:.85rem;white-space:nowrap}
 .chip.all{padding:0 14px}
 .chip[aria-pressed=true]{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 12%,var(--surface))}
@@ -252,8 +265,8 @@ body.focusing::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-a
         </div>
         <span class="muted small num" id="actPeriod" hidden></span>
       </div>
-      <div class="chips" id="chips" hidden></div>
     </div>
+    <div class="chips wrap-chips" id="chips" hidden></div>
     <div id="activity"></div>
     <div id="budgets" hidden></div>
   </section>
@@ -266,20 +279,23 @@ body.focusing::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-a
 <div class="page" id="addPage" hidden>
   <form class="wrap" id="addForm" autocomplete="off">
     <div class="row between">
-      <h2 id="formTitle" style="font-size:1.3rem">New expense</h2>
+      <h2 id="formTitle" style="font-size:1.3rem" hidden>Edit expense</h2>
+      <div class="seg" id="modeSeg" role="group" aria-label="What to add"><button type="button" id="mNew" aria-pressed="true">New expense</button><button type="button" id="mRec" aria-pressed="false">Recurring</button></div>
       <button type="button" class="icon-btn" id="closeAdd" aria-label="Close">✕</button>
     </div>
+    <div id="recBox" hidden>
+      <div id="recList"></div>
+    </div>
     <div class="amount"><span>RM</span><input id="amt" inputmode="decimal" placeholder="0.00" aria-label="Amount in ringgit"></div>
+    <input class="in" id="note" maxlength="80" enterkeyhint="done" aria-label="Note" placeholder="Note, e.g. Jaya Grocer">
     <div class="lbl">Category</div>
     <div class="grid" id="catGrid" role="group" aria-label="Category"></div>
     <div class="lbl">Whose expense</div>
     <div class="whose" id="whoseBox" role="group" aria-label="Whose expense"></div>
     <div class="lbl">Paid with</div>
     <div class="chips" id="payBox" role="group" aria-label="Payment method" style="padding:0;flex-wrap:wrap;overflow:visible"></div>
-    <div class="two">
-      <div class="field"><label for="note">Note</label><input class="in" id="note" maxlength="80" placeholder="e.g. Jaya Grocer"></div>
-      <div class="field"><label for="fdate">Date</label><input class="in" id="fdate" type="date"></div>
-    </div>
+    <div class="field"><label for="fdate" id="fdateL">Date</label><input class="in" id="fdate" type="date"><select class="in" id="rday" aria-label="Day of the month" hidden></select></div>
+    <p class="muted small" id="recNote" style="margin:0" hidden></p>
     <div id="delBox" class="row between" hidden>
       <span class="muted small" id="delMsg"></span>
       <div class="row" style="gap:8px"><button type="button" class="ghost" id="delNo" hidden>Keep</button><button type="button" class="danger" id="delBtn">Delete expense</button></div>
@@ -342,7 +358,7 @@ body.focusing::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-a
       <h2 style="font-size:1.3rem" id="cfTitle">New category</h2>
       <button type="button" class="icon-btn" id="closeCf" aria-label="Close">✕</button>
     </div>
-    <div class="row" style="gap:14px;flex-wrap:nowrap"><span id="cfPrev"></span><div class="field" style="flex:1"><label for="cfName">Name</label><input class="in" id="cfName" maxlength="24" placeholder="e.g. Pets"></div></div>
+    <div class="row" style="gap:14px;flex-wrap:nowrap"><span id="cfPrev"></span><div class="field" style="flex:1"><label for="cfName">Name</label><input class="in" id="cfName" maxlength="28" placeholder="e.g. Pets"></div></div>
     <div class="lbl">Colour</div>
     <div class="swatches" id="cfCols"></div>
     <div class="lbl">Icon</div>
@@ -389,6 +405,8 @@ body.focusing::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-a
     <div class="row" style="gap:14px;flex-wrap:nowrap"><span id="pfPrev"></span><div class="field" style="flex:1"><label for="pfName">Name</label><input class="in" id="pfName" maxlength="28" placeholder="e.g. Visa Signature"></div></div>
     <div class="lbl">Type</div>
     <div class="chips" id="pfTypes" style="padding:0;flex-wrap:wrap"></div>
+    <div class="lbl">Whose card</div>
+    <div class="chips wrap-chips" id="pfOwn" style="padding:0"></div>
     <div class="field"><label for="pfGoal">Monthly spend goal (optional)</label><div class="money"><span>RM</span><input class="num" id="pfGoal" inputmode="decimal" placeholder="e.g. 2000 for the top cashback tier"></div></div>
     <div class="field"><label for="pfStmt">Statement date (optional)</label><input class="in num" id="pfStmt" inputmode="numeric" maxlength="2" placeholder="Day of the month, e.g. 15"><span class="muted small">The goal then counts spend in each statement cycle, not the calendar month.</span></div>
     <div class="lbl">Colour</div>
@@ -437,6 +455,12 @@ const ICONS = {
   bus:'<rect x="4.5" y="3.5" width="15" height="14" rx="2.5"/><path d="M4.5 11h15M8 17.5V20M16 17.5V20"/><circle cx="8" cy="14.5" r=".8" fill="currentColor"/><circle cx="16" cy="14.5" r=".8" fill="currentColor"/>',
   piggy:'<path d="M5 11a7 6 0 0 1 12-3l3-1-.5 3.5A6 6 0 0 1 19 15l-1 1v3h-3v-1.5h-4V19H8v-3a6 6 0 0 1-3-5z"/><circle cx="15" cy="10.5" r=".7" fill="currentColor"/>',
   music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  pump:'<path d="M5 20.5v-15a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15M3.5 20.5h12M7.5 7h4v4h-4z"/><path d="M14 12.5h1a1.5 1.5 0 0 1 1.5 1.5v2.5a1.75 1.75 0 0 0 3.5 0V9l-3-3"/>',
+  shield:'<path d="M12 3.5 5 6v5.5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2 4-4.2"/>',
+  people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.5 2.5-6 6-6s6 2.5 6 6"/><path d="M15.5 5.1a3.2 3.2 0 0 1 0 5.8M17.5 14c2.2.8 3.5 2.9 3.5 5.5"/>',
+  bank:'<path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3.5 20h17"/>',
+  receipt:'<path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8.5h6M9 12.5h6"/>',
+  basket:'<path d="M3.5 10h17l-2 10h-13z"/><path d="m8 10 3-6M16 10l-3-6M10 13.5v3M14 13.5v3"/>',
   leaf:'<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 10-8.5"/>'
 };
 const COLORS = {
@@ -451,7 +475,7 @@ const DEFAULT_CATS = [
   {k:"shopping",n:"Shopping",col:"mauve",ic:"bag"},{k:"health",n:"Health",col:"teal",ic:"health"},
   {k:"fun",n:"Fun & dates",col:"olive",ic:"star"},{k:"other",n:"Other",col:"slate",ic:"dots"}
 ];
-const norm = x => ({k:String(x.k), n:String(x.n||"Untitled").slice(0,24), col:COLORS[x.col]?x.col:"slate", ic:ICONS[x.ic]?x.ic:"dots",
+const norm = x => ({k:String(x.k), n:String(x.n||"Untitled").slice(0,28), col:COLORS[x.col]?x.col:"slate", ic:ICONS[x.ic]?x.ic:"dots",
   c:COLORS[COLORS[x.col]?x.col:"slate"], i:ICONS[ICONS[x.ic]?x.ic:"dots"]});
 const PAYTYPES = {
   credit:{n:"Credit card", i:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>'},
@@ -460,7 +484,7 @@ const PAYTYPES = {
   cash:{n:"Cash", i:'<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/>'},
   bank:{n:"Bank transfer", i:'<path d="M3 9.5 12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3.5 20h17"/>'}
 };
-const normPay = x => ({k:String(x.k), n:String(x.n||"Card").slice(0,28), col:COLORS[x.col]?x.col:"slate", type:PAYTYPES[x.type]?x.type:"credit",
+const normPay = x => ({own:x.own==="a"||x.own==="b"?x.own:"", k:String(x.k), n:String(x.n||"Card").slice(0,28), col:COLORS[x.col]?x.col:"slate", type:PAYTYPES[x.type]?x.type:"credit",
   goal:Math.max(0,+x.goal||0), stmt:Math.min(31,Math.max(0,Math.round(+x.stmt||0))), c:COLORS[COLORS[x.col]?x.col:"slate"], i:PAYTYPES[PAYTYPES[x.type]?x.type:"credit"].i});
 let PAYS = [], PAY = {}, paysDemo = false;
 function setPays(d){ PAYS = (d && Array.isArray(d.list) ? d.list : []).filter(x=>x&&x.k).map(normPay); PAY = Object.fromEntries(PAYS.map(p=>[p.k,p])); paysDemo = !!(d && d.demo); }
@@ -491,7 +515,7 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 const st = {
   db:null, user:null, me:null, canWrite:true, loaded:false,
   view:"us", period:"month", anchor:new Date(), tab:"activity",
-  exp:[], budgets:{}, people:{a:{},b:{}},
+  exp:[], rec:[], recLoaded:false, listing:false, draft:null, budgets:{}, people:{a:{},b:{}},
   form:null, delStep:0, calMonth:null, calDay:null, payForm:null, pfDel:0, focus:false, filter:[], catForm:null, cfDel:0
 };
 
@@ -501,7 +525,7 @@ const nameOf = w => w==="us" ? "Us" : (P(w).name || (w==="a"?"Partner 1":"Partne
 const mySlot = () => SLOTS.find(s => st.me && P(s).uid === st.me) || null;
 const whoOf = e => (e.who==="a"||e.who==="b"||e.who==="us") ? e.who
   : e.kind==="shared" ? "us" : (SLOTS.find(s => P(s).uid && P(s).uid===e.createdBy) || "b");
-const scopes = () => st.view==="me" && mySlot() ? [mySlot()] : ["a","b","us"];
+const scopes = () => st.view==="me" && mySlot() ? [mySlot()] : ["us","a","b"];
 function range(){
   const a = st.anchor;
   if(st.period==="month"){
@@ -517,6 +541,21 @@ function scaled(amount, bp, r){
   amount = +amount || 0; if(!amount) return 0;
   if((bp||"month")===st.period) return amount;
   return bp==="week" ? amount*r.days/7 : amount*7/r.mdays;
+}
+// A card named after its owner drops the name when the owner's icon is beside it.
+const shortPay = p => { const pre = p.own ? nameOf(p.own)+" " : ""; return pre && p.n.startsWith(pre) && p.n.length>pre.length ? p.n.slice(pre.length) : p.n; };
+// The Us row covers the whole household: each person's own and shared expenses, split by "Whose expense".
+// Cards and who logged it play no part in the split.
+const covers = (w, e) => w==="us" || whoOf(e)===w;
+const splitBy = list => { const by = {a:0, b:0, us:0}; for(const e of list) by[whoOf(e)] += e.amount; return by; };
+const splitBar = (by, full) => ["a","b","us"].filter(k=>by[k]>0).map(k=>'<i class="s-'+k+'" style="width:'+(by[k]/(full||1)*100).toFixed(1)+'%"></i>').join("");
+const level = (spent, bud) => !bud ? "" : spent>bud ? "over" : spent>bud*.85 ? "warn" : "";
+const splitKey = (by, all, lv) => '<div class="key '+(lv||"")+'">'+["a","b","us"].filter(k=>all||by[k]>0).map(k=>'<span><i class="s-'+k+'"></i>'+(k==="us"?"Shared":esc(nameOf(k)))+' <b class="num">'+fmt0(by[k])+'</b></span>').join("")+'</div>';
+function progress(w, list, bud){
+  const mine = list.filter(e=>covers(w,e)), spent = mine.reduce((s,e)=>s+e.amount,0), p = bud ? spent/bud : 0;
+  if(w!=="us") return bud ? '<div class="bar"><i class="'+(p>1?"over":p>.85?"warn":"")+'" style="width:'+Math.min(100,p*100).toFixed(1)+'%"></i></div>' : '<div class="bar"></div>';
+  const by = splitBy(mine);
+  return '<div class="bar split '+level(spent,bud)+'">'+splitBar(by, Math.max(spent, bud))+'</div>'+splitKey(by, true, level(spent,bud));
 }
 const inRange = (e,r) => e.kind!=="settle" && typeof e.amount==="number" && e.date>=r.s && e.date<=r.e;
 
@@ -539,17 +578,14 @@ function render(){
   // per-person rows
   const t = today(), loc = x => { const [y,m,d]=x.split("-").map(Number); return new Date(y,m-1,d); }, daysLeft = t>=r.s && t<=r.e ? Math.round((loc(r.e)-loc(t))/864e5)+1 : null;
   $("people").innerHTML = sc.map(w => {
-    const spent = list.filter(e=>whoOf(e)===w).reduce((s,e)=>s+e.amount,0);
+    const spent = list.filter(e=>covers(w,e)).reduce((s,e)=>s+e.amount,0);
     const b = st.budgets[w] || {}, bud = scaled(b.total, b.period, r);
-    let bar = "", sub;
+    const bar = progress(w, list, bud); let sub;
     if(bud){
-      const p = spent/bud;
-      bar = '<div class="bar"><i class="'+(p>1?"over":p>.85?"warn":"")+'" style="width:'+Math.min(100,p*100).toFixed(1)+'%"></i></div>';
       sub = spent>bud ? '<span class="o">'+fmt0(spent-bud)+' over</span>' : fmt0(bud-spent)+' left';
       if(daysLeft!==null) sub += ' · '+daysLeft+' day'+(daysLeft===1?'':'s')+' to go';
       if(b.period && b.period!==st.period) sub += ' · from '+(b.period==="week"?"weekly":"monthly")+' budget';
     } else {
-      bar = '<div class="bar"></div>';
       sub = 'No budget yet. <button class="link" data-gobud="'+w+'">Set one</button>';
     }
     return '<div class="person">'+avatar(w)+'<div><div class="ptop"><b>'+esc(nameOf(w))+'</b><span class="num">'+fmt0(spent)+(bud?' <small>of '+fmt0(bud)+'</small>':'')+'</span></div>'+bar+'<div class="psub">'+sub+'</div></div></div>';
@@ -559,14 +595,14 @@ function render(){
   const by = {}; for(const e of list){ const k=catOf(e.cat).k; by[k] = (by[k]||0)+e.amount; }
   const top = Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4);
   $("top3").innerHTML = top.length ? top.map(([k,v]) => { const c=catOf(k);
-    return '<div class="t3" style="'+cvar(c)+'">'+catIc(c)+'<span>'+esc(c.n)+'</span><div class="tr"><i style="width:'+(v/top[0][1]*100).toFixed(1)+'%"></i></div><span class="num">'+fmt0(v)+'</span></div>'; }).join("")
+    return '<div class="t3" style="'+cvar(c)+'">'+catIc(c)+'<span>'+esc(c.n)+'</span><div class="tr'+(sc.includes("us")?' split '+level(v,catBudget(k,r,sc))+'">'+splitBar(splitBy(list.filter(e=>catOf(e.cat).k===k)), top[0][1]):'"><i class="'+level(v,catBudget(k,r,sc))+'" style="width:'+(v/top[0][1]*100).toFixed(1)+'%"></i>')+'</div><span class="num">'+fmt0(v)+'</span></div>'; }).join("")
     : '<div class="muted small">Nothing spent in this period yet.</div>';
 
   // tabs
   $("main").classList.toggle("focus", st.focus);
   $("actBack").hidden = !st.focus; $("chips").hidden = !st.focus || st.tab!=="activity"; $("actPeriod").hidden = !st.focus;
   $("actPeriod").textContent = r.label;
-  if(st.focus) renderChips();
+  if(st.focus) renderChips(list);
   if(!$("catPage").hidden) renderCatPage();
   renderPayCard(r);
   if(!$("calPage").hidden) renderCal();
@@ -581,11 +617,12 @@ function render(){
 
 function itemHtml(e){
   const c = catOf(e.cat), w = whoOf(e), pm = PAY[e.pay];
-  return '<button class="item" data-id="'+esc(e.id)+'">'+avatar(w,true)+'<div><div class="t">'+esc(e.note||c.n)+'</div><div class="s">'+catIc(c)+'<span>'+esc(c.n)+' · '+esc(nameOf(w))+(pm?' · '+esc(pm.n):'')+'</span></div></div><div class="a num">'+fmt(e.amount)+'</div></button>';
+  return '<button class="item" data-id="'+esc(e.id)+'">'+avatar(w,true)+'<div><div class="t">'+esc(e.note||c.n)+'</div><div class="s">'+catIc(c)+'<span>'+esc(c.n)+' · '+esc(nameOf(w))+(pm?' · '+esc(pm.n):'')+(e.id.startsWith('rec-')?' · Monthly':'')+'</span></div></div><div class="a num">'+fmt(e.amount)+'</div></button>';
 }
-function renderChips(){
-  const f = st.filter;
-  $("chips").innerHTML = '<button class="chip all" data-chip="" aria-pressed="'+(!f.length)+'">All</button>' + CATS.map(c =>
+function renderChips(list){
+  // Only categories with spending in this period, so every filter leads somewhere.
+  const f = st.filter, used = new Set(list.map(e=>catOf(e.cat).k));
+  $("chips").innerHTML = '<button class="chip all" data-chip="" aria-pressed="'+(!f.length)+'">All</button>' + CATS.filter(c=>used.has(c.k)||f.includes(c.k)).map(c =>
     '<button class="chip" style="'+cvar(c)+'" data-chip="'+esc(c.k)+'" aria-pressed="'+f.includes(c.k)+'">'+catIc(c)+esc(c.n)+'</button>').join("");
 }
 function renderActivity(list){
@@ -605,17 +642,17 @@ function renderActivity(list){
 }
 
 function renderBudgets(r, list, sc){
-  $("budgets").innerHTML = '<p class="muted small" style="margin:12px 0 0">Set a weekly or monthly budget for each of you and for shared costs. When you look at a different period, the app converts it (a weekly budget of RM 100 shows as about RM 430 for a month).</p>' + sc.map(w => {
+  $("budgets").innerHTML = '<p class="muted small" style="margin:12px 0 0">Set a weekly or monthly budget for each of you, and one under Us for everything together. When you look at a different period, the app converts it (a weekly budget of RM 100 shows as about RM 430 for a month).</p>' + sc.map(w => {
     const b = st.budgets[w] || {}, per = b.period || "month", cats = b.cats || {};
     const dis = st.canWrite ? "" : " disabled";
     const crow = CATS.map(c => {
-      const spent = list.filter(e=>whoOf(e)===w && catOf(e.cat).k===c.k).reduce((s,e)=>s+e.amount,0);
+      const by = splitBy(list.filter(e=>covers(w,e) && catOf(e.cat).k===c.k)), spent = by.a+by.b+by.us;
       const lim = +cats[c.k]||0, sl = scaled(lim, per, r);
       const p = sl ? spent/sl : 0;
-      return '<div class="crow" style="'+cvar(c)+'">'+catIc(c)+'<div>'+esc(c.n)+'<small class="num">'+fmt0(spent)+(sl?' of '+fmt0(sl):' spent')+'</small></div><div class="money"><span>RM</span><input class="num" inputmode="decimal" id="bc-'+w+'-'+c.k+'" data-slot="'+w+'" data-cat="'+c.k+'" value="'+(lim||"")+'" placeholder="–" aria-label="'+esc(c.n)+' budget"'+dis+'></div>'+(sl?'<div class="bar"><i class="'+(p>1?"over":p>.85?"warn":"")+'" style="width:'+Math.min(100,p*100).toFixed(1)+'%"></i></div>':'')+'</div>';
+      return '<div class="crow" style="'+cvar(c)+'">'+catIc(c)+'<div>'+esc(c.n)+'<small class="num">'+fmt0(spent)+(sl?' of '+fmt0(sl):' spent')+'</small></div><div class="money"><span>RM</span><input class="num" inputmode="decimal" id="bc-'+w+'-'+c.k+'" data-slot="'+w+'" data-cat="'+c.k+'" value="'+(lim||"")+'" placeholder="–" aria-label="'+esc(c.n)+' budget"'+dis+'></div>'+(w==="us" ? (spent ? '<div class="spl"><div class="bar split '+level(spent,sl)+'" style="margin:0 0 4px">'+splitBar(by, Math.max(spent, sl))+'</div>'+splitKey(by, false, level(spent,sl))+'</div>' : '') : sl?'<div class="bar"><i class="'+(p>1?"over":p>.85?"warn":"")+'" style="width:'+Math.min(100,p*100).toFixed(1)+'%"></i></div>':'')+'</div>';
     }).join("");
     return '<div class="bcard"><div class="row between"><div class="row">'+avatar(w,true)+'<b>'+esc(nameOf(w))+'</b></div><div class="seg" role="group" aria-label="Budget period"><button data-per="week" data-slot="'+w+'" aria-pressed="'+(per==="week")+'"'+dis+'>Weekly</button><button data-per="month" data-slot="'+w+'" aria-pressed="'+(per==="month")+'"'+dis+'>Monthly</button></div></div>'
-      + '<div class="field"><label for="bt-'+w+'">Budget per '+(per==="week"?"week":"month")+'</label><div class="money"><span>RM</span><input class="num" inputmode="decimal" id="bt-'+w+'" data-slot="'+w+'" value="'+(+b.total||"")+'" placeholder="No budget"'+dis+'></div></div>'
+      + '<div class="field"><label for="bt-'+w+'">Budget per '+(per==="week"?"week":"month")+'</label><div class="money"><span>RM</span><input class="num" inputmode="decimal" id="bt-'+w+'" data-slot="'+w+'" value="'+(+b.total||"")+'" placeholder="No budget"'+dis+'></div>'+progress(w, list, scaled(b.total, per, r))+'</div>'
       + '<details><summary>By category (optional)</summary>'+crow+'</details></div>';
   }).join("");
 }
@@ -631,37 +668,114 @@ function openForm(e, restore){
   if(e && !restore) st.form.pay = PAY[e.pay] ? e.pay : "";
   st.delStep = 0;
   $("amt").value = st.form.amount; $("note").value = st.form.note; $("fdate").value = st.form.date;
-  $("formTitle").textContent = st.form.id ? "Edit expense" : "New expense";
-  $("saveBtn").textContent = st.form.id ? "Save changes" : "Save expense";
+  const rec = !!st.form.rec;
+  st.listing = false; $("addForm").classList.remove("listing"); $("recBox").hidden = true;
+  $("modeSeg").hidden = rec || !!st.form.id; $("formTitle").hidden = !(rec || st.form.id);
+  $("mNew").setAttribute("aria-pressed", true); $("mRec").setAttribute("aria-pressed", false);
+  $("formTitle").textContent = rec ? (st.form.id ? "Edit recurring" : "New recurring") : "Edit expense";
+  $("saveBtn").textContent = st.form.id ? "Save changes" : rec ? "Save recurring expense" : "Save expense";
+  $("fdate").hidden = rec; $("rday").hidden = !rec; $("recNote").hidden = !rec; $("fdateL").textContent = rec ? "Every month on" : "Date";
+  if(rec){ $("rday").innerHTML = Array.from({length:31},(_,i)=>'<option value="'+(i+1)+'">'+ordinal(i+1)+'</option>').join(""); $("rday").value = st.form.day; }
   $("addPage").hidden = false; document.body.style.overflow="hidden";
   renderForm();
   $("addPage").scrollTop = 0;
   if(!st.form.id) $("amt").focus({preventScroll:true});
 }
-function closeForm(){ st.form=null; closePage("addPage"); }
+function closeForm(){
+  if(st.form && st.form.rec){ showRecList(); return; }
+  st.form = null; st.listing = false; st.draft = null; closePage("addPage");
+}
+// ---------- recurring expenses ----------
+// Each one is a template. On its day it is copied into the log as it stands then, so edits only affect later months.
+const monthEnd = (y,m) => new Date(y, m+1, 0).getDate();
+// Next date for a day of the month, skipping months already logged ("last" is YYYY-MM) and months without that date.
+function nextDue(day, last, from){
+  let [y,m] = from.split("-").map(Number); m--;
+  for(;;){
+    const d = y+"-"+pad(m+1)+"-"+pad(day);
+    if(day <= monthEnd(y,m) && d >= from && d.slice(0,7) > (last||"")) return d;
+    if(++m > 11){ m = 0; y++; }
+  }
+}
+const recNext = x => x.next || nextDue(x.day, x.last, today());
+const niceDay = d => { const [y,m,n] = d.split("-").map(Number); return new Date(y,m-1,n).toLocaleDateString("en-MY",{day:"numeric",month:"short"}); };
+function showRecList(){
+  if(st.form && !st.form.rec && !st.form.id) st.draft = Object.assign({}, st.form, {amount:$("amt").value, note:$("note").value, date:$("fdate").value});
+  st.form = null; st.listing = true; $("amt").blur();
+  renderRecList(); $("addPage").scrollTop = 0;
+}
+function renderRecList(){
+  if(!st.listing) return;
+  $("addForm").classList.add("listing"); $("recBox").hidden = false;
+  $("formTitle").hidden = true; $("modeSeg").hidden = false;
+  $("mNew").setAttribute("aria-pressed", false); $("mRec").setAttribute("aria-pressed", true);
+  const list = st.rec.slice().sort((a,b)=>recNext(a).localeCompare(recNext(b)));
+  $("recList").innerHTML = (list.length ? '<div class="row between" style="margin-bottom:6px"><span class="muted small">Added to your log every month</span><b class="num">'+fmt0(list.reduce((s,x)=>s+x.amount,0))+'</b></div>' : '<p class="empty">Nothing recurring yet. Add things like rent, a gym membership or subscriptions, and they\'ll be logged for you each month.</p>')
+    + list.map(x => { const c = catOf(x.cat), pm = PAY[x.pay];
+      return '<button type="button" class="crow2" style="'+cvar(c)+'" data-rec="'+esc(x.id)+'">'+catIc(c)+'<div><div style="font-weight:600">'+esc(x.note||c.n)+'</div><div class="muted small">Every '+ordinal(x.day)+' · '+esc(nameOf(x.who))+(pm?' · '+esc(pm.n):'')+'</div></div><div class="r"><b class="num">'+fmt(x.amount)+'</b>Next '+niceDay(recNext(x))+'</div></button>'; }).join("");
+  $("saveBtn").textContent = "Add recurring expense"; $("saveBtn").disabled = !(st.db && st.canWrite);
+}
+function openRec(x){
+  const def = mySlot() || "us";
+  openForm(null, x ? {rec:true, id:x.id, amount:String(x.amount), cat:CAT[x.cat]?x.cat:(CAT.other?"other":null), who:x.who, note:x.note||"", date:"", day:x.day, pay:PAY[x.pay]?x.pay:""}
+    : {rec:true, id:null, amount:"", cat:null, who:def, note:"", date:"", day:new Date().getDate(), pay:""});
+}
+async function saveRec(f, amount){
+  const old = f.id ? st.rec.find(x=>x.id===f.id) : null, last = old && old.last || "";
+  const data = {amount, cat:f.cat, who:f.who, note:$("note").value.trim().slice(0,80), pay:PAY[f.pay]?f.pay:"", day:f.day, last,
+    next: old && old.day===f.day && old.next ? old.next : nextDue(f.day, last, today()), createdBy: old && old.createdBy || st.me, createdAt: old && old.createdAt || Date.now()};
+  if(f.id) await st.db.doc("recurring/"+f.id).set(data); else await st.db.collection("recurring").add(data);
+}
+// Logs what has come due. The Google version does this on the sheet's side instead (autoRecurring).
+let recBusy = false;
+async function runRecurring(){
+  if(recBusy || !st.db || st.db.autoRecurring || !st.canWrite || !st.loaded || !st.recLoaded) return;
+  const t = today(), due = st.rec.filter(x=>x.next && x.next<=t); if(!due.length) return;
+  recBusy = true;
+  try{
+    for(const x of due){
+      let next = x.next, last = x.last || "";
+      for(let i=0; i<24 && next<=t; i++){
+        last = next.slice(0,7);
+        const id = "rec-"+x.id+"-"+last.replace("-","");
+        if(!st.exp.some(e=>e.id===id)) await st.db.doc("expenses/"+id).set({amount:x.amount, cat:x.cat, who:x.who, kind:x.who==="us"?"shared":"personal", note:x.note||"", date:next, pay:x.pay||"", createdBy:x.createdBy||st.me, createdAt:Date.now()});
+        next = nextDue(x.day, last, next);
+      }
+      await st.db.doc("recurring/"+x.id).update({last, next});
+    }
+  }catch(e){ console.warn("recurring", e && e.message); }
+  recBusy = false;
+}
 function renderForm(){
   if(!st.form) return;
   $("catGrid").innerHTML = CATS.map(c => '<button type="button" class="tile" style="'+cvar(c)+'" data-cat="'+c.k+'" aria-pressed="'+(st.form.cat===c.k)+'"><span class="ic">'+SVG(c.i)+'</span>'+esc(c.n)+'</button>').join("");
-  const fp = st.form.pay || "";
-  $("payBox").innerHTML = '<button type="button" class="chip all" data-pay="" aria-pressed="'+(!fp)+'">Not set</button>' + PAYS.map(p =>
-    '<button type="button" class="chip" style="'+cvar(p)+'" data-pay="'+esc(p.k)+'" aria-pressed="'+(fp===p.k)+'"><span class="cat-ic" style="'+cvar(p)+'">'+SVG(p.i)+'</span>'+esc(p.n)+'</button>').join("")
+  const fp = st.form.pay || "", other = mySlot()==="a" ? "b" : mySlot()==="b" ? "a" : "-"; // your own cards come first
+  $("payBox").innerHTML = '<button type="button" class="chip all" data-pay="" aria-pressed="'+(!fp)+'">Not set</button>' + PAYS.slice().sort((x,y)=>(x.own===other)-(y.own===other)).map(p =>
+    '<button type="button" class="chip" style="'+cvar(p)+'" data-pay="'+esc(p.k)+'" aria-pressed="'+(fp===p.k)+'">'+(p.own ? avatar(p.own,true) : '<span class="cat-ic" style="'+cvar(p)+'">'+SVG(p.i)+'</span>')+esc(shortPay(p))+'</button>').join("")
     + (st.canWrite ? '<button type="button" class="chip all" data-pay="+">+ Add card</button>' : '');
   $("whoseBox").innerHTML = ["a","b","us"].map(w => '<button type="button" data-who="'+w+'" aria-pressed="'+(st.form.who===w)+'">'+avatar(w,true)+esc(nameOf(w))+'</button>').join("");
+  $("note").placeholder = st.form.cat ? "Note, or leave empty for \""+catOf(st.form.cat).n+"\"" : "Note, e.g. Jaya Grocer";
   const v = num($("amt").value);
   $("saveBtn").disabled = !(st.db && st.canWrite && v>0 && st.form.cat);
   $("delBox").hidden = !(st.form.id && st.canWrite);
   $("delNo").hidden = st.delStep!==1;
-  $("delMsg").textContent = st.delStep===1 ? "Delete this for both of you?" : "";
-  $("delBtn").textContent = st.delStep===1 ? "Yes, delete" : "Delete expense";
+  $("delMsg").textContent = st.delStep===1 ? (st.form.rec ? "Stop this? Past ones stay in your log." : "Delete this for both of you?") : "";
+  if(st.form.rec){
+    const old = st.rec.find(x=>x.id===st.form.id), n = old && old.day===st.form.day && old.next ? old.next : nextDue(st.form.day, old && old.last, today());
+    $("recNote").textContent = (n===today() ? "Logged today" : "Next logged on "+niceDay(n))+", then every month."+(st.form.day>28 ? " Months without a "+ordinal(st.form.day)+" are skipped." : "")+(old ? " Changes apply from the next one." : "");
+  }
+  $("delBtn").textContent = st.delStep===1 ? "Yes, delete" : st.form.rec ? "Delete recurring" : "Delete expense";
 }
 async function saveForm(ev){
   ev.preventDefault();
+  if(st.listing){ openRec(null); return; }
   const f = st.form; if(!f || !st.db) return;
   const amount = Math.round(num($("amt").value)*100)/100;
   if(!(amount>0) || !f.cat) return;
   const data = {amount, cat:f.cat, who:f.who, kind: f.who==="us"?"shared":"personal", note:$("note").value.trim().slice(0,80), date:$("fdate").value||today(), pay:(f.pay && PAY[f.pay]) ? f.pay : ""};
   $("saveBtn").disabled = true;
   try{
+    if(f.rec){ await saveRec(f, amount); showRecList(); toast((f.id?"Updated ":"Saved ")+fmt(amount)+" every month"); return; }
     if(f.id) await st.db.doc("expenses/"+f.id).update(Object.assign(data,{demo:false}));
     else await st.db.collection("expenses").add(Object.assign(data,{createdBy:st.me, createdAt:Date.now()}));
     if(!f.id){ store.set("tp-who", f.who); store.set("tp-pay", data.pay); }
@@ -674,7 +788,7 @@ async function saveForm(ev){
 }
 async function delForm(){
   if(st.delStep===0){ st.delStep=1; renderForm(); return; }
-  try{ await st.db.doc("expenses/"+st.form.id).delete(); closeForm(); toast("Deleted"); }
+  try{ await st.db.doc((st.form.rec?"recurring/":"expenses/")+st.form.id).delete(); closeForm(); toast("Deleted"); }
   catch(e){ toast("Couldn't delete. Try again."); }
 }
 
@@ -748,13 +862,18 @@ function exitFocus(){
 }
 
 // ---------- all categories page ----------
+// A category's budget: the one under Us if set, otherwise the personal ones added up.
+function catBudget(k, r, sc){
+  const lim = w => { const b = st.budgets[w]||{}; return scaled((b.cats||{})[k], b.period, r); };
+  return sc.includes("us") && lim("us") || sc.filter(w=>w!=="us").reduce((s,w)=>s+lim(w), 0);
+}
 function catTotals(){
   const r = range(), sc = scopes();
   const list = st.exp.filter(e => inRange(e,r) && sc.includes(whoOf(e)));
   return CATS.map(c => {
-    const spent = list.filter(e=>catOf(e.cat).k===c.k).reduce((s,e)=>s+e.amount,0);
-    const bud = sc.reduce((s,w) => { const b = st.budgets[w]||{}; return s + scaled((b.cats||{})[c.k], b.period, r); }, 0);
-    return {c, spent, bud};
+    const by = splitBy(list.filter(e=>catOf(e.cat).k===c.k)), spent = by.a+by.b+by.us;
+    const bud = catBudget(c.k, r, sc);
+    return {c, spent, bud, by};
   });
 }
 function renderCatPage(){
@@ -763,11 +882,13 @@ function renderCatPage(){
   const ts = rows.reduce((s,x)=>s+x.spent,0), tb = rows.reduce((s,x)=>s+x.bud,0);
   $("catSum").innerHTML = '<div class="sumgrid"><div><div class="muted small">Spent</div><div class="v num">'+fmt0(ts)+'</div></div><div><div class="muted small">Category budgets</div><div class="v num">'+(tb?fmt0(tb):"–")+'</div></div><div><div class="muted small">'+(tb&&ts>tb?'Over by':'Remaining')+'</div><div class="v num"'+(tb&&ts>tb?' style="color:var(--over)"':'')+'>'+(tb?fmt0(Math.abs(tb-ts)):"–")+'</div></div></div>';
   rows.sort((a,b)=> b.spent-a.spent);
-  $("catList").innerHTML = rows.map(({c,spent,bud}) => {
+  const both = scopes().includes("us"), most = Math.max(1, ...rows.map(x=>x.spent));
+  $("catList").innerHTML = rows.map(({c,spent,bud,by}) => {
     const p = bud ? spent/bud : 0;
     const right = bud ? (spent>bud ? '<b class="num">'+fmt0(bud)+'</b><span class="o">'+fmt0(spent-bud)+' over</span>' : '<b class="num">'+fmt0(bud)+'</b>'+fmt0(bud-spent)+' left') : '<b class="num">–</b>No budget';
     return '<button class="crow2" style="'+cvar(c)+'" data-catfilter="'+esc(c.k)+'">'+catIc(c)+'<div><div style="font-weight:600">'+esc(c.n)+'</div>'
-      + (bud ? '<div class="bar"><i class="'+(p>1?"over":p>.85?"warn":"")+'" style="width:'+Math.min(100,p*100).toFixed(1)+'%;background:var(--c)"></i></div><div class="muted small num">Spent '+fmt0(spent)+'</div>' : '<div class="muted small num">Spent '+fmt0(spent)+'</div>')
+      + (both && spent ? '<div class="bar split '+level(spent,bud)+'">'+splitBar(by, bud ? Math.max(spent, bud) : most)+'</div>'+splitKey(by, false, level(spent,bud))+'<div class="muted small num">Spent '+fmt0(spent)+'</div>'
+        : bud ? '<div class="bar"><i class="'+(p>1?"over":p>.85?"warn":"")+'" style="width:'+Math.min(100,p*100).toFixed(1)+'%"></i></div><div class="muted small num">Spent '+fmt0(spent)+'</div>' : '<div class="muted small num">Spent '+fmt0(spent)+'</div>')
       + '</div><div class="r">'+right+'</div></button>';
   }).join("");
 }
@@ -805,9 +926,9 @@ function renderPayCard(r){
     }
     return {p, spent, goal, when};
   });
-  const max = Math.max(1, ...rows.map(x=>x.spent));
+  const shown = rows.filter(x=>x.spent>0||x.goal), max = Math.max(1, ...rows.map(x=>x.spent));
   box.hidden = false;
-  box.innerHTML = '<div class="row between"><h2>Cards</h2><button class="link" id="editPays">Edit cards</button></div><div class="paylist">' + rows.map(({p,spent,goal,when}) => {
+  box.innerHTML = '<div class="row between"><h2>Cards</h2><button class="link" id="editPays">Edit cards</button></div><div class="paylist">' + (shown.length ? "" : '<div class="muted small">No card spending in this period yet.</div>') + shown.map(({p,spent,goal,when}) => {
     const pct = goal ? Math.min(100, spent/goal*100) : spent/max*100;
     let sub = goal ? (spent>=goal ? 'Goal of '+fmt0(goal)+' reached ✓' : fmt0(goal-spent)+' to go of '+fmt0(goal)) : PAYTYPES[p.type].n+' · no goal set';
     if(when) sub += ' · '+esc(when);
@@ -843,7 +964,7 @@ function renderCal(){
 }
 
 // ---------- payment methods ----------
-function rawPays(){ return PAYS.map(p=>({k:p.k,n:p.n,col:p.col,type:p.type,goal:p.goal,stmt:p.stmt})); }
+function rawPays(){ return PAYS.map(p=>({k:p.k,n:p.n,col:p.col,type:p.type,goal:p.goal,stmt:p.stmt,own:p.own})); }
 async function savePays(list){
   setPays({list}); render(); renderPayMgr(); renderForm();
   try{ await st.db.doc("settings/payments").set({list}); }catch(e){ toast("Couldn't save payment methods."); }
@@ -858,7 +979,7 @@ function renderPayMgr(){
 function openPayForm(k){
   const p = k ? PAY[k] : null;
   const used = PAYS.map(x=>x.col), free = Object.keys(COLORS).find(x=>!used.includes(x)) || "denim";
-  st.payForm = p ? {k:p.k, n:p.n, col:p.col, type:p.type} : {k:null, n:"", col:free, type:"credit"};
+  st.payForm = p ? {k:p.k, n:p.n, col:p.col, type:p.type, own:p.own} : {k:null, n:"", col:free, type:"credit", own:mySlot()||""};
   st.pfDel = 0;
   $("pfName").value = st.payForm.n; $("pfGoal").value = p && p.goal ? p.goal : ""; $("pfStmt").value = p && p.stmt ? p.stmt : "";
   $("pfTitle").textContent = p ? "Edit payment method" : "New payment method";
@@ -870,6 +991,7 @@ function renderPayForm(){
   const cv = '--c:light-dark('+COLORS[f.col]+')';
   $("pfPrev").innerHTML = '<span class="ic" style="'+cv+'">'+SVG(PAYTYPES[f.type].i)+'</span>';
   $("pfTypes").innerHTML = Object.entries(PAYTYPES).map(([k,t]) => '<button type="button" class="chip" style="'+cv+'" data-type="'+k+'" aria-pressed="'+(f.type===k)+'"><span class="cat-ic" style="'+cv+'">'+SVG(t.i)+'</span>'+t.n+'</button>').join("");
+  $("pfOwn").innerHTML = ["a","b",""].map(o => '<button type="button" class="chip all" data-own="'+o+'" aria-pressed="'+(f.own===o)+'">'+(o?esc(nameOf(o)):"Either of us")+'</button>').join("");
   $("pfCols").innerHTML = Object.keys(COLORS).map(k => '<button type="button" data-col="'+k+'" style="--c:light-dark('+COLORS[k]+')" aria-label="'+k+'" aria-pressed="'+(f.col===k)+'"></button>').join("");
   $("pfSave").disabled = !st.canWrite || !$("pfName").value.trim();
   const n = f.k ? st.exp.filter(e=>e.pay===f.k).length : 0;
@@ -883,7 +1005,7 @@ function savePayForm(ev){
   const f = st.payForm, n = $("pfName").value.trim().slice(0,28); if(!f || !n) return;
   const goal = Math.max(0, Math.round((num($("pfGoal").value)||0)*100)/100);
   const stmt = Math.min(31, Math.max(0, parseInt($("pfStmt").value,10)||0));
-  const list = rawPays(), item = {k:f.k || "p"+Date.now().toString(36), n, col:f.col, type:f.type, goal, stmt};
+  const list = rawPays(), item = {k:f.k || "p"+Date.now().toString(36), n, col:f.col, type:f.type, goal, stmt, own:f.own};
   const i = list.findIndex(x=>x.k===f.k);
   if(f.k && i>=0) list[i] = item; else list.push(item);
   closePage("pfPage"); st.payForm = null;
@@ -934,7 +1056,7 @@ function renderCatForm(){
 }
 function saveCatForm(ev){
   ev.preventDefault();
-  const f = st.catForm, n = $("cfName").value.trim().slice(0,24); if(!f || !n) return;
+  const f = st.catForm, n = $("cfName").value.trim().slice(0,28); if(!f || !n) return;
   const list = rawCats();
   if(f.k){ const i = list.findIndex(x=>x.k===f.k); if(i>=0) list[i] = {k:f.k, n, col:f.col, ic:f.ic}; }
   else list.splice(Math.max(0, list.findIndex(x=>x.k==="other")) || list.length, 0, {k:"c"+Date.now().toString(36), n, col:f.col, ic:f.ic});
@@ -971,6 +1093,7 @@ function init(d){
   $("payCard").onclick = ev => { if(ev.target.closest("#editPays")) openPayMgr(); };
   $("closePay").onclick = ()=>closePage("payMgr");
   $("payAdd").onclick = ()=>openPayForm(null);
+  $("pfOwn").onclick = ev => { const b=ev.target.closest("[data-own]"); if(b){ st.payForm.own=b.dataset.own; renderPayForm(); } };
   $("payList").onclick = ev => { const b=ev.target.closest("[data-editpay]"); if(b && st.canWrite) openPayForm(b.dataset.editpay); };
   $("closePf").onclick = ()=>{ closePage("pfPage"); st.payForm=null; };
   $("pfForm").addEventListener("submit", savePayForm);
@@ -1009,8 +1132,13 @@ function init(d){
   $("cfDelNo").onclick = ()=>{ st.cfDel=0; renderCatForm(); };
   $("fab").onclick = ()=>openForm(null);
   $("closeAdd").onclick = closeForm;
+  $("mRec").onclick = ()=>{ if(!st.listing) showRecList(); };
+  $("mNew").onclick = ()=>{ if(st.listing){ const d = st.draft; st.draft = null; openForm(null, d || undefined); } };
+  $("recList").onclick = ev => { const b=ev.target.closest("[data-rec]"); const x=b && st.rec.find(y=>y.id===b.dataset.rec); if(x && st.canWrite) openRec(x); };
+  $("rday").onchange = () => { st.form.day = +$("rday").value; renderForm(); };
   $("addForm").addEventListener("submit", saveForm);
   $("amt").addEventListener("input", renderForm);
+  $("note").addEventListener("keydown", ev => { if(ev.key==="Enter"){ ev.preventDefault(); $("note").blur(); } });
   $("delBtn").onclick = delForm;
   $("delNo").onclick = ()=>{ st.delStep=0; renderForm(); };
   $("catGrid").onclick = ev => { const b=ev.target.closest("[data-cat]"); if(b){ $("amt").blur(); st.form.cat=b.dataset.cat; renderForm(); } };
@@ -1057,6 +1185,7 @@ async function clearDemo(){
 let seenDay = today();
 document.addEventListener("visibilitychange", () => {
   if(document.hidden || today()===seenDay) return;
+  runRecurring();
   if(ds(st.anchor)===seenDay) st.anchor = new Date();
   seenDay = today(); render();
 });
@@ -1118,7 +1247,7 @@ const cloud = (() => {
   function write(op){ op.id = rid(); queue.push(op); keep(); rebuild(); sync(); }
   const doc = p => ({id:p.split("/")[1], path:p, set:async d => write({t:"set", p, d:copy(d)}), update:async d => write({t:"upd", p, d:copy(d)}), delete:async () => write({t:"del", p}),
     onSnapshot(f){ const s={p,f}; subs.push(s); fire(s); }});
-  const db = {doc, collection:c => ({add:async d => { const r = doc(c+"/"+rid()); await r.set(d); return r; }, onSnapshot(f){ const s={p:c,c:true,f}; subs.push(s); fire(s); }})};
+  const db = {autoRecurring:true, doc, collection:c => ({add:async d => { const r = doc(c+"/"+rid()); await r.set(d); return r; }, onSnapshot(f){ const s={p:c,c:true,f}; subs.push(s); fire(s); }})};
   let ready; const first = new Promise(r => ready = r);
   document.addEventListener("visibilitychange", () => { if(!document.hidden) sync(); });
   addEventListener("online", () => sync());
@@ -1137,7 +1266,12 @@ async function start(){
   st.db = db; st.me = me; status(null);
   db.collection("expenses").onSnapshot(snap => {
     st.exp = snap.docs.map(d=>Object.assign({id:d.id}, d.data())).filter(e=>typeof e.amount==="number" && typeof e.date==="string");
-    st.loaded = true; render(); checkClaim();
+    st.loaded = true; render(); checkClaim(); runRecurring();
+  }, ()=>{});
+  db.collection("recurring").onSnapshot(snap => {
+    st.rec = snap.docs.map(d=>Object.assign({id:d.id}, d.data())).filter(x=>x.amount>0 && x.day>=1 && x.day<=31)
+      .map(x => x.next && +x.next.slice(8)!==x.day ? Object.assign(x, {next:nextDue(x.day, x.last, today())}) : x);
+    st.recLoaded = true; renderRecList(); runRecurring();
   }, ()=>{});
   db.collection("budgets").onSnapshot(snap => { st.budgets = {}; for(const d of snap.docs) st.budgets[d.id] = d.data()||{}; render(); }, ()=>{});
   db.doc("settings/payments").onSnapshot(snap => {
